@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://nje04fecklcp"]
+
+[ext_resource type="Script" uid="uid://bubqe20kmi4b8" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="PackedScene" uid="uid://cqbdkw2aitefk" path="res://models/test_model.glb" id="2_g2els"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_el6cj"]
+
+[node name="player" type="CharacterBody3D" unique_id=598114338]
+script = ExtResource("1_3vyb7")
+
+[node name="test_model" parent="." unique_id=252293033 instance=ExtResource("2_g2els")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1397019915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_el6cj")
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=2033219907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collide_with_areas = true
+debug_shape_custom_color = Color(1, 1, 1, 1)
+
+[node name="yaw" type="Node3D" parent="." unique_id=865797234]
+
+[node name="pitch" type="Node3D" parent="yaw" unique_id=1611058976]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="yaw/pitch" unique_id=858096663]
+
+[node name="Camera3D" type="Camera3D" parent="yaw/pitch/SpringArm3D" unique_id=1041219448]
