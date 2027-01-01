@@ -12,6 +12,8 @@ extends CharacterBody3D
 @export var deadzone = 0.3
 
 
+signal virtual_joystick_input_receptor
+
 
 var speed = 2
 var walk_speed = 2

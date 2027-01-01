@@ -5,6 +5,11 @@ extends Control
 @onready var ring: Sprite2D = $ring
 
 
+signal analog_output(analog_input)
+
+
+var analog_input
+
 
 func _ready() -> void:
 	ring.position = origin.position
@@ -24,7 +29,5 @@ func _gui_input(event: InputEvent) -> void:
 			knob.position = event.position
 		if not event.pressed:
 			knob.position = origin.position
-
-
-func _process(delta: float) -> void:
-	pass
+	analog_input = -knob.position.direction_to(origin.position).normalized()
+	analog_output.emit(analog_input)

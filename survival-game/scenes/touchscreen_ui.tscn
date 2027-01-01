@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://64juy7028xd4"]
 
 [ext_resource type="Script" uid="uid://yxlykhyuo2mt" path="res://scripts/virtual_joystick.gd" id="1_1p2ce"]
+[ext_resource type="Script" uid="uid://bl46wcinipgho" path="res://scripts/touchscreen_ui.gd" id="1_slv45"]
 [ext_resource type="Texture2D" uid="uid://fl4n5etc7vtk" path="res://textures/Joystick_ring.png" id="2_siw5c"]
 [ext_resource type="Texture2D" uid="uid://bqx1hjwef6lkq" path="res://textures/Joystick_knob.png" id="3_slv45"]
+[ext_resource type="Script" uid="uid://b1fb5iamj1ru0" path="res://scripts/aim_area.gd" id="5_w005u"]
 
 [node name="touchscreen_ui" type="Control" unique_id=1939110810]
 layout_mode = 3
@@ -11,6 +13,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_slv45")
 
 [node name="joystick_area" type="Control" parent="." unique_id=1231004714]
 anchors_preset = 0
@@ -34,3 +37,4 @@ anchors_preset = 0
 offset_left = 576.0
 offset_right = 1152.0
 offset_bottom = 648.0
+script = ExtResource("5_w005u")

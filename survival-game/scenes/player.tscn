@@ -35,4 +35,4 @@ spring_length = 3.0
 offset_right = 40.0
 offset_bottom = 23.0
 
-[node name="UI" parent="." unique_id=1939110810 instance=ExtResource("4_dqkch")]
+[node name="touchscreen_ui" parent="." unique_id=1939110810 instance=ExtResource("4_dqkch")]
