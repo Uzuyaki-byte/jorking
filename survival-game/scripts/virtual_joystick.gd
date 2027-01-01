@@ -14,12 +14,12 @@ func _ready() -> void:
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventScreenDrag:
 		if event.position.distance_to(origin.position) > 128:
-			knob.position = event.position + ((event.position - origin.position).normalized() * 128)
+			knob.position = origin.position + ((event.position - origin.position).normalized() * 128)
 		else:
 			knob.position = event.position
 	elif event is InputEventScreenTouch:
 		if event.position.distance_to(origin.position) > 128:
-			knob.position = event.position + ((event.position - origin.position).normalized() * 128)
+			knob.position = origin.position + ((event.position - origin.position).normalized() * 128)
 		else:
 			knob.position = event.position
 		if not event.pressed:
