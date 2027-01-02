@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cg5nv611aqpyd"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_3p835"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_2venv"]
+sky_material = SubResource("ProceduralSkyMaterial_3p835")
+
+[sub_resource type="Environment" id="Environment_paw1w"]
+background_mode = 2
+sky = SubResource("Sky_2venv")
+
+[node name="test_level" type="Node3D" unique_id=647080519]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=610492931]
+transform = Transform3D(-0.59354556, -0.6608715, -0.4592957, -0.63063747, 0.027364865, 0.77559495, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=237802653]
+environment = SubResource("Environment_paw1w")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1641353033]
+use_collision = true
+size = Vector3(9, 0.2, 13.400001)
