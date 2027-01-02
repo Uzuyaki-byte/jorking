@@ -4,16 +4,24 @@ extends Control
 @onready var aim_area: Control = $aim_area
 
 
-@export var touch_aim_sensitivity = 0.05
-
-signal analog_input(x, y)
+signal analog_input(inpuh)
 signal camera_input(yaw, pitch)
 
 
 func _ready() -> void:
-	pass
+	(
+	joystick_area
+	.analog_output
+	.connect(inp_passer)
+	)
+	(
+	aim_area
+	.camera_output
+	.connect(cam_passer)
+	)
 
+func inp_passer(inp):
+	analog_input.emit(inp)
 
-
-func _gui_input(event: InputEvent) -> void:
-	analog_input.emit(joystick_area.analog_output.connect())
+func cam_passer(yaw, pitch):
+	camera_input.emit(yaw, pitch)

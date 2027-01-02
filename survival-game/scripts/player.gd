@@ -6,13 +6,13 @@ extends CharacterBody3D
 @onready var player: Node3D = $test_model
 @onready var model: AnimationPlayer = $test_model/AnimationPlayer
 @onready var label: Label = $Label
-
+@onready var touch = $touchscreen_ui
 
 
 @export var deadzone = 0.3
 
 
-signal virtual_joystick_input_receptor
+
 
 
 var speed = 2
@@ -210,6 +210,16 @@ func _update_label() -> void:
 		crouch_name,
 		air_name,
 	]
+
+func virtual_joystick_inp(inpuh):
+	input_dir = inpuh
+
+func _ready() -> void:
+	(
+	touch
+	.analog_input
+	.connect(virtual_joystick_inp)
+	)
 
 func _input(event: InputEvent) -> void:
 	input_dir = Input.get_vector("strafe_left", "strafe_right", "forward", "backward", deadzone)
